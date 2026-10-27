@@ -1,0 +1,11 @@
+t,id,event,lane,target,p_left,p_right
+226.0,flow_fast.155,lc_request,3,2.0,0.014575783163309097,0.014316397719085217
+230.10000000000002,flow_fast.155,lc_aborted,3,,,
+265.0,flow_fast.165,lc_request,0,1.0,0.043007202446460724,
+269.1,flow_fast.165,lc_aborted,0,,,
+269.5,flow_fast.194,lc_request,3,4.0,0.010019311681389809,1.5388629890367156e-06
+273.6,flow_fast.194,lc_aborted,3,,,
+281.5,flow_fast.170,lc_request,0,1.0,0.04394940286874771,
+284.40000000000003,flow_fast.170,lc_completed,1,,,
+336.0,flow_fast.216,lc_request,1,0.0,1.5388629890367156e-06,0.03839992359280586
+336.5,flow_fast.216,lc_completed,0,,,
