@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car_slow" accel="2.0" maxSpeed="25.0" vClass="passenger" decel="4.5" length="4.5" width="1.8" tau="1.0" sigma="0.5" minGap="2.5" actionStepLength="1.0" speedFactor="normc(1.0,0.08,0.7,1.3)" laneChangeModel="LC2013" lcKeepRight="0.3"/>
+    <vType id="car_fast" accel="2.6" maxSpeed="35.0" vClass="passenger" decel="4.5" length="4.5" width="1.8" tau="1.0" sigma="0.5" minGap="2.5" actionStepLength="1.0" speedFactor="normc(1.0,0.08,0.7,1.3)" laneChangeModel="LC2013" lcKeepRight="0.3"/>
+    <route id="r_main" edges="highd"/>
+    <flow id="flow_slow" type="car_slow" route="r_main" begin="0" end="600" vehsPerHour="1755"
+          departLane="random" departSpeed="desired" departPos="base"/>
+    <flow id="flow_fast" type="car_fast" route="r_main" begin="0" end="600" vehsPerHour="945"
+          departLane="random" departSpeed="desired" departPos="base"/>
+</routes>

@@ -1,0 +1,7 @@
+t,id,event,lane,target,p_left,p_right
+185.5,flow_fast.85,lc_request,0,1.0,0.025566359981894493,
+187.4,flow_fast.85,lc_completed,1,,,
+275.5,flow_fast.160,lc_request,0,1.0,0.014899810776114464,
+277.7,flow_fast.160,lc_completed,1,,,
+307.5,flow_fast.175,lc_request,1,0.0,1.5388629890367156e-06,0.04260280355811119
+307.6,flow_fast.175,lc_completed,0,,,

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<net version="1.16" junctionCornerDetail="5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,1000.00,11.10" origBoundary="0.00,0.00,1000.00,11.10" projParameter="!"/>
+    <edge id="highd" from="n0" to="n1" priority="1">
+        <lane id="highd_0" index="0" speed="35.00" length="1000.0" width="3.7" shape="0.00,1.85 1000.00,1.85"/>
+        <lane id="highd_1" index="1" speed="35.00" length="1000.0" width="3.7" shape="0.00,5.55 1000.00,5.55"/>
+        <lane id="highd_2" index="2" speed="35.00" length="1000.0" width="3.7" shape="0.00,9.25 1000.00,9.25"/>
+    </edge>
+    <junction id="n0" type="dead_end" x="0.00" y="0.00" incLanes="" intLanes="" shape="0.00,11.10 0.00,0.00"/>
+    <junction id="n1" type="dead_end" x="1000.00" y="0.00" incLanes="highd_0 highd_1 highd_2" intLanes="" shape="1000.00,0.00 1000.00,11.10"/>
+</net>

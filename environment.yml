@@ -1,0 +1,21 @@
+# Conda environment used for every result in the paper (Linux x86_64, CUDA 12.1 GPU for training;
+# CPU is sufficient for all analysis scripts and for the closed-loop simulation).
+name: sgtdm
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - torch==2.5.1            # training used torch 2.5.1+cu121; CPU wheels work for inference
+      - numpy==2.2.6
+      - pandas==2.3.3
+      - scipy==1.15.3
+      - scikit-learn==1.5.2
+      - matplotlib==3.10.9
+      - eclipse-sumo==1.25.0    # SUMO binaries (sumo, netconvert) and the sumolib/traci/libsumo modules
+      - traci==1.25.0
+      - libsumo==1.25.0
+      - sumolib==1.25.0
