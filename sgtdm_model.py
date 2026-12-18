@@ -109,9 +109,10 @@ class SafetyMaps(nn.Module):
 
 class PayoffBuilderDelta(nn.Module):
     def __init__(self, gate_scale=0.7, v_lim=33.33, horizon=6.0, utility_mask="full",
-                 shared_thresholds=False, gate_form="linear", delta_s_mode="const"):
+                 shared_thresholds=False, gate_form="linear", delta_s_mode="const", risk_factor=0.8):
         super().__init__()
         assert utility_mask in UTILITY_MASKS
+        self.risk_factor = float(risk_factor)   # contested-merge factor (Sec. 3.4.4), hand-set, Table 6
         self.sm = SafetyMaps(shared_thresholds=shared_thresholds)
         self.w_e_logits = nn.Parameter(torch.stack([sp_inv(0.8), sp_inv(1.5), sp_inv(0.2), sp_inv(0.3)]))
         self.w_o_logits = nn.Parameter(torch.stack([sp_inv(0.8), sp_inv(0.6), sp_inv(0.2), sp_inv(1.0)]))
@@ -205,7 +206,7 @@ class PayoffBuilderDelta(nn.Module):
         dC_e = -(C_e_C - C_e_K)
 
         succ_Y = 0.5 * (phi_r + psi_r)
-        succ_N = 0.8 * succ_Y
+        succ_N = self.risk_factor * succ_Y
         risk_C_Y = (1.0 - succ_Y) * F.softplus(self.c_rec)
         risk_C_N = (1.0 - succ_N) * F.softplus(self.c_rec)
 
@@ -228,7 +229,7 @@ class PayoffBuilderDelta(nn.Module):
         C_o_N = torch.zeros_like(C_o_Y)
         rear_term = ((1.0 - phi_o) + (1.0 - psi_o)) * has_r
         risk_o_CN = F.softplus(self.c_opp) * rear_term
-        risk_o_CY = 0.8 * risk_o_CN
+        risk_o_CY = self.risk_factor * risk_o_CN
 
         B_K_N = torch.zeros_like(S_o_Y)
         B_K_Y = torch.zeros_like(S_o_Y)
@@ -312,7 +313,7 @@ class LaneChangeGame(nn.Module):
     def __init__(self, variant="sgtdm", enc_hidden=64, enc_layers=2, enc_dropout=0.0,
                  gate_scale=0.7, qre_iters=40, adv_clip=5.0, v_lim=33.33, horizon=6.0,
                  utility_mask="full", use_gating=True, nash_lambda=50.0, shared_thresholds=False,
-                 gate_form="linear", delta_s_mode="const"):
+                 gate_form="linear", delta_s_mode="const", risk_factor=0.8):
         super().__init__()
         self.variant = variant
         if variant == "static_qre":
@@ -321,7 +322,8 @@ class LaneChangeGame(nn.Module):
         self.encoder = MLPEncoder(N_FEATURES, 8, enc_hidden, enc_layers, enc_dropout) if use_gating else None
         self.payoff = PayoffBuilderDelta(gate_scale=gate_scale, v_lim=v_lim, horizon=horizon,
                                          utility_mask=utility_mask, shared_thresholds=shared_thresholds,
-                                         gate_form=gate_form, delta_s_mode=delta_s_mode)
+                                         gate_form=gate_form, delta_s_mode=delta_s_mode,
+                                         risk_factor=risk_factor)
         self.qre = QRELayer(iters=qre_iters, adv_clip=adv_clip,
                             fixed_lambda=nash_lambda if variant == "nash" else None)
 
@@ -364,4 +366,5 @@ def build_model(variant, args):
                           utility_mask=args.utility_mask, use_gating=not args.no_gating,
                           nash_lambda=args.nash_lambda, shared_thresholds=args.shared_thresholds,
                           gate_form=getattr(args, "gate_form", "linear"),
-                          delta_s_mode=getattr(args, "delta_s_mode", "const"))
+                          delta_s_mode=getattr(args, "delta_s_mode", "const"),
+                          risk_factor=getattr(args, "risk_factor", 0.8))

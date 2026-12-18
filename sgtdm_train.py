@@ -376,6 +376,8 @@ def get_parser():
     ap.add_argument("--nash_lambda", type=float, default=50.0)
     ap.add_argument("--v_lim", type=float, default=33.33)
     ap.add_argument("--horizon", type=float, default=6.0)
+    ap.add_argument("--risk_factor", type=float, default=0.8,
+                    help="contested-merge factor: q(C,N)=f q(C,Y) and Risk_o(Y)=f Risk_o(N) (Sec. 3.4.4)")
     ap.add_argument("--log_every", type=int, default=10)
     return ap
 
