@@ -1,6 +1,6 @@
 # SGTDM: Structured Game-Theoretic Decision Model for interactive lane-change decision-making in mixed traffic
 
-Code, trained models and result files for the manuscript *SGTDM: A Structured Game-Theoretic Decision Model for Interactive Lane-Change Decision-Making in Mixed Traffic Environments* (Transportation Research Part C, manuscript TRC-26-01999, under review).
+Code, trained models and result files for the paper *SGTDM: A Structured Game-Theoretic Decision Model for Interactive Lane-Change Decision-Making in Mixed Traffic Environments* (accepted for publication in Transportation Research Part C, manuscript TRC-26-01999).
 
 SGTDM represents a discretionary lane change as a two-player game between the ego vehicle and the target-lane rear vehicle. The payoff of each player is a weighted sum of four physically defined utility terms (safety, efficiency, comfort, risk), the weights are gated by a small context encoder, and the game is solved by a differentiable quantal-response-equilibrium (QRE) layer so that all parameters are learned end to end from naturalistic trajectory data (highD and NGSIM). The learned model is evaluated offline on both datasets and deployed in closed loop in SUMO.
 
